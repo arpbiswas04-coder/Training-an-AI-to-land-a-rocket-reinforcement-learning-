@@ -1,0 +1,12 @@
+.venv
+model
+backend
+tests
+docs
+__pycache__
+**/__pycache__
+*.py
+*.ps1
+requirements*.txt
+runs
+videos

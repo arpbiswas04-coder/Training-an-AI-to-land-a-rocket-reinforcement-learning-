@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="Watch a real PPO agent learn to land a rocket. Explore recorded flights, rewards, and the eight numbers behind every decision.">
+  <title>Rocket Lab — Learning to land</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Rocket Lab home"><span class="brand-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 21 8 24l1-7M21 20l-1 7-5-4M11 19C12 11 18 5 26 5c0 8-6 14-13 16z"/><circle cx="20" cy="11" r="2.3"/><path d="m10 23-4 4m2-7-4 3m10 3-3 3"/></svg></span><span>Rocket<span class="brand-light">Lab</span><small>REINFORCEMENT LEARNING</small></span></a>
+    <span class="top-tag">Recorded replay</span>
+  </header>
+  <main id="main">
+    <h1 class="sr-only">Rocket dashboard</h1>
+
+    <div id="notice" role="status" class="notice">Loading flight recordings…</div>
+    <section class="metrics" aria-label="Model evaluation">
+      <article class="metric cyan"><div class="metric-label">EVALUATION REWARD <span aria-hidden="true">◎</span></div><div class="metric-value" id="mean">—</div><small id="mean-note">Original environment reward</small></article>
+      <article class="metric mint"><div class="metric-label">SCORED 200+ <span aria-hidden="true">✓</span></div><div class="metric-value" id="rate">—</div><small id="rate-note">Across recorded evaluation flights</small></article>
+      <article class="metric yellow"><div class="metric-label">TRAINING STEPS <span aria-hidden="true">↗</span></div><div class="metric-value" id="steps">—</div></article>
+      <article class="metric lilac"><div class="metric-label">ALGORITHM <span aria-hidden="true">✳</span></div><div class="metric-value">PPO <span class="mini-badge">CPU</span></div><small>8 inputs · 2 hidden layers · 4 actions</small></article>
+    </section>
+
+    <div class="mission-grid">
+      <section class="panel flight-panel" aria-labelledby="flight-title">
+        <div class="panel-heading"><h2 id="flight-title"><span class="heading-symbol" aria-hidden="true">◈</span> Flight replay</h2><span class="tag" id="flight-tag">EPISODE 01 / —</span></div>
+        <div class="flight-screen">
+          <video id="flight" preload="auto" muted playsinline aria-label="Recorded Lunar Lander flight"></video>
+          <div class="flight-top"><span class="screen-label">LUNARLANDER-v3</span><span class="screen-label" id="play-state">READY</span></div>
+          <div class="flight-score"><small>EPISODE REWARD</small><strong id="current-reward">+0.00</strong></div>
+          <div class="screen-bottom"><span id="frame-count">FRAME 0000</span><span>50 Hz</span></div>
+          <div id="ended" class="end-card" hidden><span>FLIGHT COMPLETE</span><strong id="outcome">—</strong></div>
+        </div>
+        <div class="scrubber"><label for="timeline" class="sr-only">Flight timeline</label><input type="range" id="timeline" min="0" max="1000" value="0" step="1"><span id="time-label">0:00 / 0:00</span></div>
+        <div class="controls">
+          <div class="play-controls"><button id="play" class="button primary" disabled>▶ Play</button><button id="reset" class="button" disabled><span aria-hidden="true">↺</span> Reset</button><button id="next" class="button" disabled>Next flight</button></div>
+          <div class="speed-control"><label for="speed">SPEED</label><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+        </div>
+      </section>
+
+      <section class="panel telemetry-panel" aria-labelledby="telemetry-title">
+        <div class="panel-heading"><h2 id="telemetry-title"><span class="heading-symbol" aria-hidden="true">⌁</span> Telemetry</h2><span class="tag soft">8 INPUTS</span></div>
+        <div class="observations" id="observations"></div>
+        <div class="action-heading"><span>CHOSEN ACTION</span><span id="action-code">— / 4</span></div>
+        <div class="actions" id="actions"><div data-action="0"><span aria-hidden="true">○</span><strong>Coast</strong></div><div data-action="1"><span aria-hidden="true">↖</span><strong>Left engine</strong></div><div data-action="2"><span aria-hidden="true">↑</span><strong>Main engine</strong></div><div data-action="3"><span aria-hidden="true">↗</span><strong>Right engine</strong></div></div>
+      </section>
+    </div>
+
+    <div class="results-grid">
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <div class="panel-heading"><h2 id="chart-title"><span class="heading-symbol" aria-hidden="true">⌁</span> Reward progression</h2><div class="chart-toggle" role="group" aria-label="Chart data"><button id="evaluation-tab" aria-pressed="true">Evaluation</button><button id="training-tab" aria-pressed="false">Training</button></div></div>
+        <div class="chart-wrap"><svg id="chart" viewBox="0 0 680 250" role="img" aria-labelledby="chart-accessible-title chart-accessible-description"><title id="chart-accessible-title">Evaluation rewards</title><desc id="chart-accessible-description">Loading recorded scores.</desc></svg></div>
+        <div class="chart-legend"><span><i class="legend-dot"></i><span id="legend-text">Original reward</span></span><span><i class="legend-line"></i>200-point target</span></div>
+      </section>
+      <section class="panel episodes-panel" aria-labelledby="episodes-title">
+        <div class="panel-heading"><h2 id="episodes-title"><span class="heading-symbol" aria-hidden="true">↺</span> Flight log</h2><span class="tag" id="episode-count">— RECORDED</span></div>
+        <div class="table-scroll"><table><thead><tr><th>Episode</th><th>Reward</th><th>Steps</th><th>Outcome</th></tr></thead><tbody id="episodes"></tbody></table></div>
+      </section>
+    </div>
+
+  </main>
+  <footer><strong>RocketLab</strong><a id="download" href="data/manifest.json" download="rocket-flight-data.json">Download flight summary ↓</a></footer>
+</body>
+</html>

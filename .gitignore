@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+runs/
+model/runs/
+videos/
+.vercel/
+*.pyc
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.DS_Store
+Thumbs.db
+node_modules/

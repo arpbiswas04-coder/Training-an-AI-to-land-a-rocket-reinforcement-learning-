@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: rocket-lab
+    runtime: static
+    buildCommand: node scripts/validate-site.mjs
+    staticPublishPath: ./frontend
+    headers:
+      - path: /data/manifest.json
+        name: Cache-Control
+        value: public, max-age=0, must-revalidate
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
